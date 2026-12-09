@@ -1,0 +1,13 @@
+[workspace]
+resolver = "3"
+members = ["day1"]
+
+[profile.release]
+overflow-checks = true
+
+[workspace.dependencies]
+itertools = "0.15.0"
+chumsky = "0.14.2"
+
+[workspace.lints.cargo]
+unused_workspace_dependencies = "allow"
