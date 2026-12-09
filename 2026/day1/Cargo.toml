@@ -3,5 +3,8 @@ name = "day1"
 version = "0.1.0"
 edition = "2024"
 
+[lints]
+workspace = true
+
 [dependencies]
 itertools.workspace = true
