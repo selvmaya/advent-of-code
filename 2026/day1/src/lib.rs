@@ -56,8 +56,12 @@ impl From<IdList> for Answer {
     }
 }
 
-fn main() {
-    std::fs::read_to_string("./1.txt").expect("missing '1.txt'.");
+pub fn part1(input: &str) -> u32 {
+    let answer: Answer = input
+        .parse::<IdList>()
+        .expect("unable to parse input")
+        .into();
+    answer.0
 }
 
 #[cfg(test)]

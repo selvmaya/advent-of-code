@@ -1,0 +1,13 @@
+[package]
+name = "input-runner"
+version = "0.1.0"
+edition = "2024"
+
+[lints]
+workspace = true
+
+[dependencies]
+clap.workspace = true
+rootcause.workspace = true
+
+day1 = { path = "../day1" }
