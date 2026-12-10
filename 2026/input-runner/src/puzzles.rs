@@ -4,11 +4,16 @@ use std::fmt::Display;
 
 use crate::{PartNumber, Puzzle};
 
-impl Puzzle {
-    pub(crate) fn to_solver(&self) -> impl Fn(&str) -> Box<dyn Display> + 'static {
+type Solver<'i, 'f, 'o> = Box<dyn Fn(&'i str) -> Box<dyn Display + 'o> + 'f>;
+fn erase<'i, 'f: 'i, 'o, O: 'o + Display, F: 'f + Fn(&'i str) -> O>(f: F) -> Solver<'i, 'f, 'o> {
+    Box::new(move |s: &'i str| -> Box<dyn Display> { Box::new(f(s)) })
+}
+
+impl<'i, 'o> Puzzle {
+    pub(crate) fn to_solver(&self) -> Solver<'i, 'static, 'o> {
         match self {
             Puzzle { day: 1, part } => match part {
-                PartNumber::First => |s: &str| -> Box<dyn Display> { Box::new(day1::part1(s)) },
+                PartNumber::First => erase(day1::part1),
                 PartNumber::Second => todo!("implement part 2"),
             },
             Puzzle { day: 2..=10, .. } => panic!("Missing implementation for this day."),
@@ -16,23 +21,5 @@ impl Puzzle {
                 unreachable!("Invalid day (can only be between 1 and 10).");
             }
         }
-    }
-    #[expect(unused)]
-    pub(crate) fn solver_iter() -> impl Iterator<Item = Box<dyn Fn(&str) -> Box<dyn Display>>> {
-        (1..=10)
-            .into_iter()
-            .enumerate()
-            .map(|(i, d)| -> Box<dyn Fn(&str) -> Box<dyn Display>> {
-                let puzzle = Puzzle {
-                    day: d,
-                    part: if i % 2 == 0 {
-                        PartNumber::First
-                    } else {
-                        PartNumber::Second
-                    },
-                }
-                .to_solver();
-                Box::new(move |s: &str| puzzle(s))
-            })
     }
 }

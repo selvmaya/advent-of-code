@@ -69,14 +69,14 @@ impl FromStr for PartNumber {
 fn main() -> Result<(), rootcause::Report> {
     let args = RunnerArgs::parse();
 
-    let solver = args.puzzle.to_solver();
     let input = std::fs::read_to_string(
         args.input_filename
             .unwrap_or_else(|| format!("day{}.txt", args.puzzle.day).into()),
     )
     .context("Since no filename was given, we're trying a default")?;
+    let solver = args.puzzle.to_solver();
 
-    let answer = solver(&input);
+    let answer = solver(input.as_str());
     println!("Answer for {}: {answer}", args.puzzle);
 
     Ok(())
