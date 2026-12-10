@@ -38,8 +38,8 @@ impl FromStr for IdList {
     }
 }
 /// Multiply together three most common values in id list
-pub struct Answer(pub u32);
-impl From<IdList> for Answer {
+pub struct Part1Answer(pub u32);
+impl From<IdList> for Part1Answer {
     fn from(value: IdList) -> Self {
         Self(
             value
@@ -57,11 +57,33 @@ impl From<IdList> for Answer {
 }
 
 pub fn part1(input: &str) -> u32 {
-    let answer: Answer = input
+    let answer: Part1Answer = input
         .parse::<IdList>()
         .expect("unable to parse input")
         .into();
     answer.0
+}
+
+pub fn part2(input: &str) -> u32 {
+    let answer: Part2Answer = input.parse::<IdList>().expect("able to parse input").into();
+    answer.0
+}
+/// Single number from a product operation
+pub struct Part2Answer(pub u32);
+impl From<IdList> for Part2Answer {
+    fn from(value: IdList) -> Self {
+        Self(
+            value
+                .0
+                .into_iter()
+                .counts()
+                .into_iter()
+                .sorted_unstable_by_key(|(_id, count)| *count)
+                .take(3)
+                .map(|(id, _count)| id)
+                .product(),
+        )
+    }
 }
 
 #[cfg(test)]
@@ -71,7 +93,7 @@ mod tests {
     #[test]
     fn example_result() {
         let example_data = EXAMPLE.parse::<IdList>().expect("works for example");
-        let calculated_result = Answer::from(example_data);
+        let calculated_result = Part1Answer::from(example_data);
         assert_eq!(
             calculated_result.0, 186276,
             "this is the answer from the input"

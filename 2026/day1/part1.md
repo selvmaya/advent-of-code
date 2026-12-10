@@ -52,3 +52,13 @@ Maybe there's a faster way to find what they're looking for: identify the _three
 In this list, the three most common IDs are _`76`_, _`57`_, and _`43`_. Surely, these are the IDs for the gizmos, contraptions, and apparatuses! (Multiplying these IDs together gives _`186276`_.)
 
 Analyze your list of IDs. _What do you get if you multiply together the three IDs which appear most often?_
+
+### Part Two
+
+That worked perfectly! The Elves quickly locate all the contraptions, apparatuses, and gizmos they need.
+
+While they're loaded onto the train, you go to help the Elves looking for the remaining three types of things they need: _thingamabobs, thingamajigs, and screws_. One of the Elves vaguely recalls her grandfather complaining about how he had to walk <span title="Uphill! Both ways! It's a magic shed.">all the way across the shed</span> every time he needed a thingamajig, thingamabob, _or_ a screw, since there were always so few containers of each.
+
+This time, you'll need to identify the _three least common_ IDs in the list. In the example list above, the three least common IDs are _`45`_, _`78`_, and _`55`_; these multiply together to produce _`193050`_.
+
+Analyze your list of IDs again. _What do you get if you multiply together the three IDs which appear least often?_
