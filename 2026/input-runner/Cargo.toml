@@ -11,3 +11,4 @@ clap.workspace = true
 rootcause.workspace = true
 
 day1 = { path = "../day1" }
+day2 = { path = "../day2" }

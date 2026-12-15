@@ -14,7 +14,11 @@ impl Puzzle {
                 PartNumber::First => erase(day1::part1),
                 PartNumber::Second => erase(day1::part2),
             },
-            Puzzle { day: 2..=10, .. } => panic!("Missing implementation for this day."),
+            Puzzle { day: 2, part } => match part {
+                PartNumber::First => erase(day2::part1),
+                PartNumber::Second => erase(day2::part2),
+            },
+            Puzzle { day: 3..=10, .. } => panic!("Missing implementation for this day."),
             Puzzle { day: 0, .. } | Puzzle { day: 11.., .. } => {
                 unreachable!("Invalid day (can only be between 1 and 10).");
             }
