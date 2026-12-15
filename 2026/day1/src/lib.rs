@@ -91,11 +91,20 @@ mod tests {
     use super::*;
 
     #[test]
-    fn example_result() {
+    fn example_1() {
         let example_data = EXAMPLE.parse::<IdList>().expect("works for example");
         let calculated_result = Part1Answer::from(example_data);
         assert_eq!(
             calculated_result.0, 186276,
+            "this is the answer from the input"
+        )
+    }
+    #[test]
+    fn example_2() {
+        let example_data = EXAMPLE.parse::<IdList>().expect("works for example");
+        let calculated_result = Part2Answer::from(example_data);
+        assert_eq!(
+            calculated_result.0, 193050,
             "this is the answer from the input"
         )
     }

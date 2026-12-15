@@ -11,12 +11,12 @@ use rootcause::prelude::ResultExt;
 #[derive(Parser)]
 #[command(version, about)]
 struct RunnerArgs {
-    #[command(flatten)]
-    puzzle: Puzzle,
     /// a path for the input.
     /// By default, we look for a relevant file (`day1.txt`) or an `input` directory.
     #[arg(short = 'f', long)]
     input_filename: Option<PathBuf>,
+    #[command(flatten)]
+    puzzle: Puzzle,
 }
 
 /// Selection of what puzzle we're running.
@@ -71,11 +71,13 @@ fn main() -> Result<(), rootcause::Report> {
 
     let solver = args.puzzle.to_solver();
 
-    let input = std::fs::read_to_string(
-        args.input_filename
-            .unwrap_or_else(|| format!("day{}.txt", args.puzzle.day).into()),
-    )
-    .context("Since no filename was given, we're trying a default")?;
+    let input = if let Some(specified_file) = args.input_filename {
+        std::fs::read_to_string(&specified_file)
+            .context_with(|| format!("Tried to read specified input: '{specified_file:?}'"))?
+    } else {
+        std::fs::read_to_string(format!("day{}.txt", args.puzzle.day))
+            .context("Tried to read the default file format 'day[puzzle_number].txt'")?
+    };
 
     let answer = solver(input.as_str());
     println!("Answer for {}: {answer}", args.puzzle);
