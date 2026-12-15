@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["day1", "input-runner"]
+members = ["day1", "day2", "input-runner"]
 
 [profile.release]
 overflow-checks = true
@@ -15,7 +15,8 @@ clap = { version = "4.6.10", features = [
 ] } # could add 'string'
 itertools = "0.15.0"
 chumsky = "0.14.2"
-rootcause   = "0.13.0"
+rootcause = "0.13.0"
 
 [workspace.lints.cargo]
+unused_dependencies = "allow"
 unused_workspace_dependencies = "allow"
